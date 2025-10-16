@@ -4,13 +4,13 @@
 
 ## О проекте
 
-Источник данных – [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
+Источник
+данных – [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
 
 Модель данных:
 
 ```mermaid
 erDiagram
-
     olist_orders_dataset {
         string order_id
         string customer_id
@@ -89,22 +89,20 @@ erDiagram
 
     %% --- Связи между таблицами ---
     %% Центральная таблица заказов
-    olist_orders_dataset ||--o{ olist_order_items_dataset : "order_id"
-    olist_orders_dataset ||--o{ olist_order_payments_dataset : "order_id"
-    olist_orders_dataset ||--o{ olist_order_reviews_dataset : "order_id"
-    olist_orders_dataset }o--|| olist_customers_dataset : "customer_id"
-
+    olist_orders_dataset ||--o{ olist_order_items_dataset: "order_id"
+    olist_orders_dataset ||--o{ olist_order_payments_dataset: "order_id"
+    olist_orders_dataset ||--o{ olist_order_reviews_dataset: "order_id"
+    olist_orders_dataset }o--|| olist_customers_dataset: "customer_id"
     %% Order items — товары, продавцы и продукты
-    olist_order_items_dataset }o--|| olist_products_dataset : "product_id"
-    olist_order_items_dataset }o--|| olist_sellers_dataset : "seller_id"
-
+    olist_order_items_dataset }o--|| olist_products_dataset: "product_id"
+    olist_order_items_dataset }o--|| olist_sellers_dataset: "seller_id"
     %% Геолокация: связывает zip_code_prefix покупателей и продавцов
-    olist_customers_dataset }o--|| olist_geolocation_dataset : "customer_zip_code_prefix → geolocation_zip_code_prefix"
-    olist_sellers_dataset }o--|| olist_geolocation_dataset : "seller_zip_code_prefix → geolocation_zip_code_prefix"
-
+    olist_customers_dataset }o--|| olist_geolocation_dataset: "customer_zip_code_prefix → geolocation_zip_code_prefix"
+    olist_sellers_dataset }o--|| olist_geolocation_dataset: "seller_zip_code_prefix → geolocation_zip_code_prefix"
     %% Переводы категорий
-    olist_products_dataset }o--|| product_category_name_translation : "product_category_name"
+    olist_products_dataset }o--|| product_category_name_translation: "product_category_name"
 ```
+
 ## Настройка окружения и загрузка данных
 
 ```bash
